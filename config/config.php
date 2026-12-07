@@ -65,7 +65,9 @@ $config = [
     'db' => [
         'host' => env('DB_HOST', '127.0.0.1'),
         'port' => (string) env('DB_PORT', '3306'),
-        'database' => env('DB_DATABASE', 'roidsseek'),
+        // Platforms that provision the database inject DB_NAME (Wasmer Edge,
+        // Heroku, Railway). DB_DATABASE is the key .env documents locally.
+        'database' => env('DB_NAME', env('DB_DATABASE', 'roidsseek')),
         'username' => env('DB_USERNAME', 'root'),
         'password' => (string) env('DB_PASSWORD', ''),
         'charset' => env('DB_CHARSET', 'utf8mb4'),

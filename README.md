@@ -45,7 +45,9 @@ messages, orders and customer accounts.
    key (`APP_NAME`, `APP_URL`, `APP_DEBUG`, `APP_CURRENCY`,
    `FREE_SHIPPING_THRESHOLD`, `SHIPPING_FLAT_RATE`, `DB_CHARSET` included).
    Real environment variables take precedence over the file, so a deployment
-   can inject `DB_PASSWORD` without touching anything on disk.
+   can inject `DB_PASSWORD` without touching anything on disk. Platforms that
+   provision a database (Wasmer Edge, Heroku, Railway) inject `DB_NAME` instead
+   of `DB_DATABASE`; both are read, with `DB_NAME` winning when present.
 
    `ADMIN_EMAIL` and `ADMIN_PASSWORD` are used only by the seeder (step 3).
    The seeder refuses to run when `ADMIN_PASSWORD` is empty.
