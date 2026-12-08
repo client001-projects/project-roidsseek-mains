@@ -1,0 +1,21 @@
+# Static copy of SeoController::robots() for hosts that answer any path with a
+# file extension from their static layer before PHP runs (Wasmer Edge), so
+# /robots.txt has to exist as a real file. Keep the rules below in sync with
+# app/Controllers/SeoController.php.
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /newsletter
+Disallow: /review
+Disallow: /*?*sort=
+Disallow: /*?*brand=
+Disallow: /*?*substance=
+Disallow: /*?*max_price=
+Disallow: /*?*stock=
+Disallow: /*?*location=
+Disallow: /*?*keyword=
+Disallow: /checkout/payment/
+Disallow: /checkout/success
+
+Sitemap: https://www.roidsseek.store/sitemap

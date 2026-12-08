@@ -415,6 +415,14 @@ function route_request(): array
     if ($path === '/sitemap.xml') {
         return ['sitemap', []];
     }
+    // Extensionless form: hosts whose static layer answers any path with a
+    // file extension itself (Wasmer Edge) can only reach PHP without one.
+    if (preg_match('#^/sitemap(?:-([a-z]+))?(?:-(\d+))?$#', $path, $matches) === 1) {
+        if (isset($matches[2]) && $matches[2] !== '') {
+            $_GET['page'] = (int) $matches[2];
+        }
+        return [($matches[1] ?? '') === '' ? 'sitemap' : 'sitemap-' . $matches[1], []];
+    }
     if ($path === '/feed/products.xml') {
         return ['feed', []];
     }

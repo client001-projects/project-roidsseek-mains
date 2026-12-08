@@ -121,10 +121,15 @@ The flag is off by default, so the rules in the table apply as written.
 
 ## Sitemaps
 
-- `/sitemap.xml` — index
-- `/sitemap-products.xml` (chunked above 45,000 URLs), with the image extension
-- `/sitemap-categories.xml`, `/sitemap-brands.xml`, `/sitemap-goals.xml`
-- `/sitemap-articles.xml`, `/sitemap-pages.xml`, `/sitemap-static.xml`
+- `/sitemap` — index (`/sitemap.xml` also works on Apache and the built-in server)
+- `/sitemap-products` (chunked above 45,000 URLs: `/sitemap-products-2`, …), with the image extension
+- `/sitemap-categories`, `/sitemap-brands`, `/sitemap-goals`
+- `/sitemap-articles`, `/sitemap-pages`, `/sitemap-static`
+
+The extensionless forms exist because Wasmer Edge answers any path with a file
+extension from its static layer before PHP runs, so `/sitemap.xml` never reaches
+the app there. For the same reason `robots.txt` is committed as a real file;
+keep it in sync with `SeoController::robots()`.
 
 Only active, indexable, 200-status canonical URLs are included. In
 `/sitemap.xml` every `<lastmod>` is the day the sitemap was requested, so the

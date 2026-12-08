@@ -47,7 +47,9 @@ class SeoController
 
         if (Site::siteUrl() !== '') {
             $lines[] = '';
-            $lines[] = 'Sitemap: ' . Site::absolute('sitemap.xml');
+            // Extensionless so the URL also resolves on hosts whose static
+            // layer answers paths with a file extension (Wasmer Edge).
+            $lines[] = 'Sitemap: ' . Site::absolute('sitemap');
         }
 
         echo implode("\n", $lines) . "\n";
