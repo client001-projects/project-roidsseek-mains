@@ -83,7 +83,7 @@ feed-eligible and pharmacist-reviewed.
 npm run config:check              # gaps + disabled features
 npm run config:check:production   # fails when siteUrl is missing
 npm run seo:check                 # runs against http://127.0.0.1:8000
-php tools/seo_check.php --base=https://roidsseek.io
+php tools/seo_check.php --base=https://www.roidsseek.store
 npm run seo:gaps                  # content gap report
 npm run seo:og-image              # regenerate assets/images/og-default.png
 npm run lint
@@ -176,6 +176,6 @@ and a national pharmacy accreditation) before Google accepts the feed.
 ## Search Console
 
 1. Set `GSC_VERIFICATION` to the verification token.
-2. Deploy with `SITE_URL` set, then submit `https://roidsseek.io/sitemap.xml`.
+2. Deploy with `SITE_URL` set, then submit `https://www.roidsseek.store/sitemap.xml`.
 3. Enable `SEO_CANONICAL_REDIRECT` and `SEO_CLEAN_URLS` at the same time and
    spot-check old URLs.

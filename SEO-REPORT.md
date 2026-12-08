@@ -1,6 +1,6 @@
 # SEO implementation report
 
-Date: 2026-10-21 · Site URL: `https://roidsseek.io`
+Date: 2026-10-21 · Site URL: `https://www.roidsseek.store`
 
 ## 1. Audit
 
@@ -158,7 +158,7 @@ and medicines <https://support.google.com/adspolicy/answer/176031>.
 
 ## 5. Decisions for review
 
-1. **Canonical host** is `https://roidsseek.io` from `SITE_URL`. Turn on
+1. **Canonical host** is `https://www.roidsseek.store` from `SITE_URL`. Turn on
    `SEO_CANONICAL_REDIRECT=true` in production.
 2. **Clean URLs are on** (`SEO_CLEAN_URLS=true`) and use a dedicated path
    vocabulary: `/shop/{slug}`, `/collections/{slug}`, `/brands/{slug}`,
@@ -188,8 +188,8 @@ and medicines <https://support.google.com/adspolicy/answer/176031>.
 - [ ] Fill in `.env` (read by `config/site.php`) — start with
       `php tools/config_check.php`.
 - [ ] Set `SITE_LOCALE`, `SITE_LANGUAGE`, `SITE_COUNTRY`, `SITE_TIMEZONE`.
-- [ ] Verify `roidsseek.io` in Search Console (`GSC_VERIFICATION`), submit
-      `https://roidsseek.io/sitemap.xml`.
+- [ ] Verify `roidsseek.store` in Search Console (`GSC_VERIFICATION`), submit
+      `https://www.roidsseek.store/sitemap.xml`.
 - [ ] Confirm the host rewrites unknown paths to `index.php` (`.htaccess` on
       Apache, `try_files` on nginx), then spot-check old `?r=` links redirect.
 - [ ] Create a Google Business Profile only if a staffed physical location

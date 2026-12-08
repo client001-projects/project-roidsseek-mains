@@ -57,8 +57,8 @@ final class JsonLd
      * reads has exactly one source and no competing copies.
      *
      * `url` is the preferred homepage URL including the trailing slash, and
-     * `alternateName` carries the bare domain (roidsseek.io for
-     * www.roidsseek.io) so Google can tie the name to the address it shows.
+     * `alternateName` carries the bare domain (roidsseek.store for
+     * www.roidsseek.store) so Google can tie the name to the address it shows.
      */
     public static function website(): array
     {
