@@ -114,9 +114,10 @@ endpoints and faceted query parameters.
 
 While `SEO_NOINDEX=true` the table above is overridden: every page is served
 `noindex,nofollow`, and `index.php` adds `X-Robots-Tag: noindex, nofollow` to
-every response. For non-HTML files add the header at the server level —
-`.htaccess` already does it for Apache, and for nginx add
-`add_header X-Robots-Tag "noindex, nofollow" always;` to the `server` block.
+every response. For non-HTML files add the header at the server level — on
+Apache `Header always set X-Robots-Tag "noindex, nofollow"` in the vhost, on
+nginx `add_header X-Robots-Tag "noindex, nofollow" always;` in the `server`
+block.
 The flag is off by default, so the rules in the table apply as written.
 
 ## Sitemaps
@@ -149,8 +150,9 @@ SEO_CLEAN_URLS=true
 SEO_CANONICAL_REDIRECT=true
 ```
 
-The rewrite lives in `.htaccess` (Apache) and `router.php` (PHP built-in
-server). nginx needs it added by hand or every clean URL 404s:
+The rewrite lives in `router.php` (PHP built-in server). Apache and nginx need
+it added by hand or every clean URL 404s — the copy-paste Apache block is in
+README.md, and the nginx one is:
 
 ```nginx
 location ~ /\.(?!well-known) { deny all; }

@@ -78,10 +78,34 @@ messages, orders and customer accounts.
    the credentials file can never be downloaded. Pass `-t .` and a plain
    `index.php` only if the extra protection is not needed.
 
-   For Apache, point the document root at this directory — `.htaccess`
-   already blocks dotfiles and source directories and rewrites unknown paths
-   to `index.php`, which serves the path URLs below. For nginx the rewrite has
-   to be added by hand, or every clean URL returns 404:
+   For Apache, point the document root at this directory and add this to
+   `.htaccess` (the file ships empty — see the note below), which blocks
+   dotfiles and source directories and rewrites unknown paths to `index.php`:
+
+   ```apache
+   Options -MultiViews -Indexes
+   DirectoryIndex index.php
+
+   <FilesMatch "^\\.">
+       Require all denied
+   </FilesMatch>
+
+   <IfModule mod_rewrite.c>
+       RewriteEngine On
+       RewriteRule ^(app|config|database|tools|tests|legacy)(/|$) - [F,L]
+       RewriteCond %{REQUEST_FILENAME} !-f
+       RewriteCond %{REQUEST_FILENAME} !-d
+       RewriteRule ^ index.php [QSA,L]
+   </IfModule>
+   ```
+
+   Keep `.htaccess` empty on Wasmer Edge: its PHP runtime (phpix) evaluates
+   the file itself and answers every request with a 500 `Htaccess evaluation
+   failed` when it meets a directive it does not implement, so a full Apache
+   config there takes the whole site down.
+
+   For nginx the rewrite has to be added by hand, or every clean URL returns
+   404:
 
    ```nginx
    location ~ /\.(?!well-known) { deny all; }
@@ -195,7 +219,8 @@ The site is indexable by default. `SEO_NOINDEX=true` opts the whole site out of
 search: `Seo::page()` then forces `<meta name="robots" content="noindex,nofollow">`
 on every page, and `index.php` sends `X-Robots-Tag: noindex, nofollow` on every
 response. For non-HTML files (PDFs, images, fonts) add the header at the server
-level - `.htaccess` does it for Apache, and for nginx add
+level - add `Header always set X-Robots-Tag "noindex, nofollow"` to the Apache
+vhost, and for nginx
 `add_header X-Robots-Tag "noindex, nofollow" always;` to the `server` block.
 
 `robots.txt` keeps crawling open on purpose: Google has to fetch a page to see
