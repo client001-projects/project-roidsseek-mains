@@ -122,20 +122,25 @@ The flag is off by default, so the rules in the table apply as written.
 
 ## Sitemaps
 
-- `/sitemap` — index (`/sitemap.xml` also works on Apache and the built-in server)
+- `/sitemap` — flat `<urlset>` with every public URL
 - `/sitemap-products` (chunked above 45,000 URLs: `/sitemap-products-2`, …), with the image extension
 - `/sitemap-categories`, `/sitemap-brands`, `/sitemap-goals`
 - `/sitemap-articles`, `/sitemap-pages`, `/sitemap-static`
+- `/sitemap.xml` — committed static `<sitemapindex>` at the repo root listing
+  the section sitemaps above, which is what Search Console and `robots.txt`
+  consumers see first
 
 The extensionless forms exist because Wasmer Edge answers any path with a file
 extension from its static layer before PHP runs, so `/sitemap.xml` never reaches
-the app there. For the same reason `robots.txt` is committed as a real file;
-keep it in sync with `SeoController::robots()`.
+the app there. For the same reason `sitemap.xml` and `robots.txt` are committed
+as real files; keep them in sync with `SeoController` (`robots()` and the
+`sitemap-*` sections).
 
-Only active, indexable, 200-status canonical URLs are included. In
-`/sitemap.xml` every `<lastmod>` is the day the sitemap was requested, so the
-whole site is re-read; the per-section sitemaps keep the real content dates
-(`products.updated_at`, `articles.published_at`).
+Only active, indexable, 200-status canonical URLs are included. In the flat
+`/sitemap` every `<lastmod>` is the day the sitemap was requested, so the whole
+site is re-read; the per-section sitemaps keep the real content dates
+(`products.updated_at`, `articles.published_at`), and the static index carries
+no `<lastmod>` so it never goes stale.
 
 ## Clean URLs and canonical host
 

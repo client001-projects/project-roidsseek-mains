@@ -208,8 +208,10 @@ npm run seo:check          # SEO verification against a running store
 npm run seo:gaps           # content gap report
 ```
 
-`/robots.txt`, `/sitemap.xml`, `/sitemap-*.xml` and `/feed/products.xml` are
-served by `SeoController`. Path URLs are the default (`SEO_CLEAN_URLS=true`);
+`/sitemap`, `/sitemap-*` and `/feed/products` are served by `SeoController`;
+`robots.txt` and `sitemap.xml` are also committed as static files at the repo
+root because Wasmer Edge answers extension paths from its static layer before
+PHP runs (see `SETUP.md`). Path URLs are the default (`SEO_CLEAN_URLS=true`);
 the query form `index.php?p=<route>` and the older `index.php?r=<route>` form
 both 301 to the path form, and `SEO_CANONICAL_REDIRECT` pins the host.
 

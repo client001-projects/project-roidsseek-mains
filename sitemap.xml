@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Static sitemap index for hosts whose static layer answers any path with a
+  file extension before PHP runs (Wasmer Edge), so /sitemap.xml has to exist as
+  a real file. It only points at the dynamic, extensionless section sitemaps,
+  so it never needs regenerating. Keep the list in sync with
+  app/Controllers/SeoController.php and index.php.
+-->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://www.roidsseek.store/sitemap-static</loc></sitemap>
+  <sitemap><loc>https://www.roidsseek.store/sitemap-categories</loc></sitemap>
+  <sitemap><loc>https://www.roidsseek.store/sitemap-brands</loc></sitemap>
+  <sitemap><loc>https://www.roidsseek.store/sitemap-goals</loc></sitemap>
+  <sitemap><loc>https://www.roidsseek.store/sitemap-products</loc></sitemap>
+  <sitemap><loc>https://www.roidsseek.store/sitemap-articles</loc></sitemap>
+  <sitemap><loc>https://www.roidsseek.store/sitemap-pages</loc></sitemap>
+</sitemapindex>
