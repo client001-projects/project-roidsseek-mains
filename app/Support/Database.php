@@ -14,6 +14,9 @@ class Database
 {
     private static ?PDO $connection = null;
 
+    /** @var array<string, array{price: float, old_price: float|null}>|null */
+    private static ?array $priceList = null;
+
     public static function connect(array $config): PDO
     {
         if (self::$connection instanceof PDO) {
@@ -83,7 +86,7 @@ class Database
     /** @return array<int, array<string, mixed>> */
     public static function all(string $sql, array $params = []): array
     {
-        return self::run($sql, $params)->fetchAll();
+        return array_map([self::class, 'withPrice'], self::run($sql, $params)->fetchAll());
     }
 
     /** @return array<string, mixed>|null */
@@ -91,7 +94,39 @@ class Database
     {
         $row = self::run($sql, $params)->fetch();
 
-        return $row === false ? null : $row;
+        return $row === false ? null : self::withPrice($row);
+    }
+
+    /**
+     * Prices live in config/prices.php so the storefront shows the prices of
+     * the reference catalogue even when the products table still holds older
+     * ones. Only product rows (they carry both sku and price) are touched;
+     * order items keep the price they were sold at.
+     *
+     * @param array<string, mixed> $row
+     * @return array<string, mixed>
+     */
+    private static function withPrice(array $row): array
+    {
+        if (!isset($row['sku'], $row['price']) || !is_string($row['sku'])) {
+            return $row;
+        }
+
+        if (self::$priceList === null) {
+            $file = dirname(__DIR__, 2) . '/config/prices.php';
+            self::$priceList = is_file($file) ? (array) require $file : [];
+        }
+
+        $sku = preg_replace('#/(USA|INT)$#', '', $row['sku']) ?? $row['sku'];
+        $entry = self::$priceList[$sku] ?? null;
+        if ($entry === null) {
+            return $row;
+        }
+
+        $row['price'] = (float) $entry['price'];
+        $row['old_price'] = $entry['old_price'] === null ? null : (float) $entry['old_price'];
+
+        return $row;
     }
 
     public static function value(string $sql, array $params = [])

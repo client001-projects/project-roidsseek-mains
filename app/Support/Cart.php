@@ -30,7 +30,7 @@ class Cart
 
     public static function add(int $productId, int $qty = 1): bool
     {
-        $product = Database::one('SELECT id, price, stock, is_active FROM products WHERE id = ?', [$productId]);
+        $product = Database::one('SELECT id, sku, price, old_price, stock, is_active FROM products WHERE id = ?', [$productId]);
         if ($product === null || (int) $product['is_active'] !== 1) {
             return false;
         }

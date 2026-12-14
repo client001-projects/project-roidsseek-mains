@@ -66,6 +66,19 @@ messages, orders and customer accounts.
    3 demo orders. The data comes from `database/data/*.json`, which was
    extracted from the static pages.
 
+   Prices follow the mirrored category pages and are kept in
+   `config/prices.php`, which `App\Support\Database` applies to every product
+   row. The storefront therefore shows these prices whatever the `products`
+   table holds. To regenerate the list from the saved pages:
+
+   ```bash
+   php tools/price_sync.php "path/to/product categories pages" --write-config
+   php tools/price_sync.php "path/to/product categories pages"            # dry run
+   ```
+
+   `--apply` also writes the same prices into the database and
+   `database/data/products.json`, for a catalogue that must match on disk.
+
 4. **Run it**
 
    ```bash
