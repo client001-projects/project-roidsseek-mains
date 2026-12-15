@@ -161,6 +161,12 @@ function image_url(?string $path): string
         return $path;
     }
 
+    // A local product photo may not be mirrored yet; show the placeholder
+    // instead of a broken image until the file is added.
+    if (!is_file(APP_ROOT . '/' . ltrim($path, '/'))) {
+        return '/assets/images/placeholder.svg';
+    }
+
     return '/' . ltrim($path, '/');
 }
 
